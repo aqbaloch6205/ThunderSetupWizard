@@ -13,13 +13,21 @@ android {
         minSdk = 36
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "0.1"
     }
 
+    signingConfigs {
+        // fixed test key, so that "adb install -r" keeps working between CI builds
+        create("thunderTest") {
+            storeFile = file("thunder-test.jks")
+            storePassword = "thunder"
+            keyAlias = "thunder"
+            keyPassword = "thunder"
+        }
+    }
     buildTypes {
         release {
-            // debug-signed so CI always gives an installable APK; re-sign with the ROM platform key for /system_ext/priv-app
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("thunderTest")
         }
     }
     compileOptions {
@@ -30,8 +38,4 @@ android {
         abortOnError = false
         checkReleaseBuilds = false
     }
-}
-
-dependencies {
-    implementation(libs.androidx.core.ktx)
 }

@@ -1,22 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
-    <application android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:allowBackup="false">
-        <activity
-            android:name=".SetupActivity"
-            android:exported="true"
-            android:excludeFromRecents="true"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.SystemUi">
-            <intent-filter android:priority="5">
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.SETUP_WIZARD" />
-            </intent-filter>
-        </activity>
-    </application>
+    <!-- code-only app: loaded into the two setup wizards by ThunderHooks.smali -->
+    <application
+        android:label="Thunder SetupWizard"
+        android:allowBackup="false"
+        android:directBootAware="true" />
 </manifest>
